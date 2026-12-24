@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Noto_Sans_Arabic } from "next/font/google";
+import { SiteChrome } from "@/components/shared/SiteChrome";
 import { company, siteConfig } from "@/content/site";
 import "./globals.css";
 
@@ -65,7 +66,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${grotesk.variable} ${arabic.variable}`}>
-      <body className="bg-[#04080d] font-grotesk text-white antialiased">{children}</body>
+      <body className="bg-[#04080d] font-grotesk text-white antialiased">
+        <SiteChrome />
+        {children}
+      </body>
     </html>
   );
 }

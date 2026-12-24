@@ -8,6 +8,9 @@ import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { Reveal } from "@/components/shared/Reveal";
 import { ApprovalsTable } from "@/components/shared/ApprovalsTable";
+import { ClientMarquee } from "@/components/shared/ClientMarquee";
+import { ServiceExplorer } from "@/components/home/ServiceExplorer";
+import { ProjectRail } from "@/components/home/ProjectRail";
 import {
   approvals,
   certifications,
@@ -53,7 +56,7 @@ function Metric({
 }) {
   const count = useCountUp(value, active);
   return (
-    <div className="min-w-0">
+    <div className="card-lift min-w-0 rounded-[1.35rem] border border-white/10 bg-white/[0.03] px-5 py-5 sm:px-6">
       <p className="font-grotesk text-4xl font-medium tracking-tight text-white sm:text-5xl md:text-6xl">
         {count}
         {suffix}
@@ -69,6 +72,7 @@ export function HomePage() {
   const heroRef = useRef<HTMLElement>(null);
   const metricsRef = useRef<HTMLDivElement>(null);
   const [metricsActive, setMetricsActive] = useState(false);
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const reduce = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -95,14 +99,33 @@ export function HomePage() {
   }, []);
 
   const ongoing = projects.filter((p) => p.status === "ongoing").slice(0, 3);
-  const featured = projects.slice(0, 6);
+  const featured = projects.slice(0, 8);
 
   return (
     <div id="top" className="overflow-x-clip bg-[#04080d] font-grotesk text-white">
       <SiteHeader overHero />
 
-      <section ref={heroRef} className="relative h-[100svh] min-h-[640px] overflow-hidden">
-        <motion.div style={{ y, scale }} className="absolute inset-0">
+      <section
+        ref={heroRef}
+        className="relative h-[100svh] min-h-[640px] overflow-hidden"
+        onMouseMove={(e) => {
+          if (reduce) return;
+          const rect = e.currentTarget.getBoundingClientRect();
+          setPointer({
+            x: ((e.clientX - rect.left) / rect.width - 0.5) * 18,
+            y: ((e.clientY - rect.top) / rect.height - 0.5) * 12,
+          });
+        }}
+        onMouseLeave={() => setPointer({ x: 0, y: 0 })}
+      >
+        <motion.div
+          style={{
+            y,
+            scale,
+            x: reduce ? 0 : pointer.x,
+          }}
+          className="absolute inset-0"
+        >
           <Image
             src={images.hero}
             alt="Immersive technology environment representing Sand Arabia ICT capabilities"
@@ -114,11 +137,17 @@ export function HomePage() {
         </motion.div>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_8%,rgba(4,8,13,0.35)_50%,rgba(4,8,13,0.88)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,8,13,0.45)_0%,transparent_35%,rgba(4,8,13,0.88)_100%)]" />
+        <div className="absolute inset-0 hero-grid opacity-70" />
         <div className="absolute inset-0 opacity-[0.12] mix-blend-screen grain" />
 
-        <div className="relative flex h-full flex-col justify-center px-4 pb-12 pt-28 sm:px-6 md:px-8 md:pb-16">
+        <div className="relative flex h-full flex-col justify-center px-4 pb-40 pt-24 sm:px-6 sm:pt-28 md:px-8 lg:pb-16">
           <div className="container-wide">
-            <p className="mb-4 max-w-3xl text-[11px] font-medium uppercase tracking-[0.22em] text-cyan-300 sm:mb-5 sm:tracking-[0.3em]">
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="mb-4 max-w-3xl text-[11px] font-medium uppercase tracking-[0.22em] text-cyan-300 sm:mb-5 sm:tracking-[0.3em]"
+            >
               <span lang="ar" className="font-arabic normal-case tracking-normal">
                 {company.nameAr}
               </span>
@@ -128,42 +157,65 @@ export function HomePage() {
               <span lang="ar" className="font-arabic normal-case tracking-normal">
                 {company.taglineAr}
               </span>
-            </p>
-            <h1 className="max-w-5xl text-[clamp(2.6rem,8vw,6.5rem)] font-medium leading-[0.92] tracking-[-0.035em]">
+            </motion.p>
+            <motion.h1
+              initial={reduce ? false : { opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.08 }}
+              className="max-w-5xl text-[clamp(2.6rem,8vw,6.5rem)] font-medium leading-[0.92] tracking-[-0.035em]"
+            >
               Sand Arabia
               <span className="mt-3 block text-[clamp(1.15rem,2.8vw,2.35rem)] font-normal tracking-[-0.02em] text-cyan-300">
                 Communications & Information Technology
               </span>
-            </h1>
-            <p className="mt-4 max-w-2xl text-xs font-medium uppercase tracking-[0.14em] text-white/55 sm:text-[13px]">
+            </motion.h1>
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.16 }}
+              className="mt-4 max-w-2xl text-xs font-medium uppercase tracking-[0.14em] text-white/55 sm:text-[13px]"
+            >
               {company.endToEndTagline}
-            </p>
-            <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/72 sm:mt-7 sm:text-base md:text-lg text-pretty">
+            </motion.p>
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.22 }}
+              className="mt-6 max-w-2xl text-sm leading-relaxed text-white/72 sm:mt-7 sm:text-base md:text-lg text-pretty"
+            >
               {overview.body}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3 sm:mt-10 sm:gap-4">
-              <Link
-                href="/services"
-                className="inline-flex min-h-12 items-center rounded-full bg-cyan-300 px-6 py-3 text-sm font-semibold text-[#041018] transition hover:bg-white sm:px-7"
-              >
+            </motion.p>
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.28 }}
+              className="mt-8 flex flex-wrap gap-3 sm:mt-10 sm:gap-4"
+            >
+              <Link href="/services" className="btn-primary">
                 Explore capabilities
               </Link>
-              <Link
-                href="/projects"
-                className="inline-flex min-h-12 items-center rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:border-cyan-300 hover:text-cyan-300 sm:px-7"
-              >
+              <Link href="/projects" className="btn-ghost">
                 Landmark projects
               </Link>
-            </div>
+            </motion.div>
           </div>
         </div>
+
+        <a
+          href="#metrics"
+          className="absolute bottom-20 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-white/50 sm:flex lg:bottom-8"
+        >
+          Scroll
+          <span className="h-8 w-px animate-pulse bg-cyan-300/70" aria-hidden="true" />
+        </a>
       </section>
 
       <section
+        id="metrics"
         ref={metricsRef}
         className="relative border-y border-white/10 bg-[linear-gradient(180deg,#071018,#04080d)] py-12 sm:py-16"
       >
-        <div className="container-wide grid gap-8 sm:grid-cols-3 sm:gap-10">
+        <div className="container-wide grid gap-4 sm:grid-cols-3 sm:gap-5">
           <Metric
             value={company.experienceYears}
             suffix="+"
@@ -195,7 +247,7 @@ export function HomePage() {
             </Link>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 backdrop-blur sm:rounded-[2rem] sm:p-8">
+            <div className="card-lift rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 backdrop-blur sm:rounded-[2rem] sm:p-8">
               <p className="text-base leading-relaxed text-white/75 sm:text-lg text-pretty">
                 {overview.supporting}
               </p>
@@ -232,12 +284,12 @@ export function HomePage() {
           <div className="grid gap-4 md:grid-cols-3">
             {[values.coreValues, values.mission, values.vision].map((item, i) => (
               <Reveal key={item.title} delay={i * 0.06}>
-                <article className="relative flex min-h-[280px] flex-col overflow-hidden rounded-[1.5rem] border border-white/10 sm:min-h-[320px] sm:rounded-[1.75rem]">
+                <article className="card-lift relative flex min-h-[280px] flex-col overflow-hidden rounded-[1.5rem] border border-white/10 sm:min-h-[320px] sm:rounded-[1.75rem]">
                   <Image
                     src={i === 2 ? images.controlRoom : images.network}
                     alt=""
                     fill
-                    className="object-cover opacity-45"
+                    className="object-cover opacity-45 transition duration-700 hover:scale-105"
                     sizes="(max-width:768px) 100vw, 33vw"
                     aria-hidden
                   />
@@ -266,6 +318,9 @@ export function HomePage() {
                 <h2 className="mt-4 max-w-3xl text-[clamp(1.9rem,4.5vw,4rem)] font-medium leading-[0.98] text-balance">
                   End-to-end ICT domains
                 </h2>
+                <p className="mt-3 max-w-xl text-sm text-white/55">
+                  Select a domain to preview scope, then open the full service page.
+                </p>
               </div>
               <Link
                 href="/services"
@@ -275,39 +330,7 @@ export function HomePage() {
               </Link>
             </div>
           </Reveal>
-
-          <div className="mt-10 space-y-3 sm:mt-14 sm:space-y-4">
-            {services.map((service, index) => (
-              <Reveal key={service.id}>
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="group grid gap-5 rounded-[1.5rem] border border-white/10 bg-gradient-to-r from-white/[0.04] to-transparent p-5 transition hover:border-cyan-300/40 sm:p-6 md:grid-cols-[100px_minmax(0,1fr)] lg:grid-cols-[120px_minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-6 lg:p-8"
-                >
-                  <p className="text-3xl font-medium text-cyan-300/80 sm:text-4xl md:text-5xl">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <div className="min-w-0">
-                    <h3 className="text-xl font-medium tracking-tight group-hover:text-cyan-300 sm:text-2xl md:text-3xl">
-                      {service.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-white/60 text-pretty">
-                      {service.summary}
-                    </p>
-                  </div>
-                  <ul className="grid gap-2 sm:grid-cols-2 lg:col-span-1">
-                    {service.items.slice(0, 4).map((item) => (
-                      <li
-                        key={item}
-                        className="rounded-xl border border-white/25 bg-black/20 px-3 py-2 text-xs leading-snug text-white/75 transition group-hover:border-cyan-300/40"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+          <ServiceExplorer />
         </div>
       </section>
 
@@ -346,32 +369,8 @@ export function HomePage() {
             </div>
           </Reveal>
 
-          <div className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-5 [&::-webkit-scrollbar]:hidden">
-            {featured.map((project) => (
-              <Link
-                key={project.slug}
-                href={`/projects/${project.slug}`}
-                className="w-[min(84vw,340px)] shrink-0 snap-start rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-5 backdrop-blur transition hover:border-cyan-300/40 sm:w-[360px] sm:rounded-[1.75rem] sm:p-6"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-cyan-300">
-                    {project.client}
-                  </p>
-                  <span className="shrink-0 text-[10px] uppercase tracking-[0.14em] text-white/45">
-                    {project.status}
-                  </span>
-                </div>
-                <h3 className="mt-4 text-xl font-medium leading-tight sm:mt-5 sm:text-2xl text-balance">
-                  {project.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/65 text-pretty sm:mt-4">
-                  {project.nature}
-                </p>
-                <p className="mt-5 text-[11px] uppercase tracking-[0.14em] text-white/40 sm:mt-6">
-                  {project.start} — {project.end}
-                </p>
-              </Link>
-            ))}
+          <div className="mt-8">
+            <ProjectRail projects={featured} />
           </div>
         </div>
       </section>
@@ -394,15 +393,8 @@ export function HomePage() {
               </Link>
             </div>
           </Reveal>
-          <div className="mt-8 flex flex-wrap gap-2 sm:mt-10 sm:gap-3">
-            {clients.slice(0, 14).map((client) => (
-              <span
-                key={client}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs text-white/75 sm:px-4 sm:text-sm"
-              >
-                {client}
-              </span>
-            ))}
+          <div className="mt-8 sm:mt-10">
+            <ClientMarquee items={clients} />
           </div>
         </div>
       </section>
@@ -417,21 +409,21 @@ export function HomePage() {
             <div className="mt-8 grid gap-3 sm:mt-10 sm:gap-4 md:grid-cols-3">
               <a
                 href={`tel:${company.phone.replace(/\s/g, "")}`}
-                className="rounded-[1.35rem] border border-cyan-300/30 bg-cyan-300/10 p-5 transition hover:bg-cyan-300 hover:text-[#041018] sm:rounded-[1.5rem] sm:p-6"
+                className="card-lift rounded-[1.35rem] border border-cyan-300/30 bg-cyan-300/10 p-5 transition hover:bg-cyan-300 hover:text-[#041018] sm:rounded-[1.5rem] sm:p-6"
               >
                 <p className="text-[11px] uppercase tracking-[0.18em] opacity-70">Call</p>
                 <p className="mt-3 text-lg sm:text-xl">{company.phone}</p>
               </a>
               <a
                 href={`mailto:${company.email}`}
-                className="rounded-[1.35rem] border border-white/15 bg-white/5 p-5 transition hover:border-cyan-300/40 sm:rounded-[1.5rem] sm:p-6"
+                className="card-lift rounded-[1.35rem] border border-white/15 bg-white/5 p-5 sm:rounded-[1.5rem] sm:p-6"
               >
                 <p className="text-[11px] uppercase tracking-[0.18em] text-white/50">Email</p>
                 <p className="mt-3 break-all text-lg sm:text-xl">{company.email}</p>
               </a>
               <Link
                 href="/contact"
-                className="rounded-[1.35rem] border border-white/15 bg-white/5 p-5 transition hover:border-cyan-300/40 sm:rounded-[1.5rem] sm:p-6"
+                className="card-lift rounded-[1.35rem] border border-white/15 bg-white/5 p-5 sm:rounded-[1.5rem] sm:p-6"
               >
                 <p className="text-[11px] uppercase tracking-[0.18em] text-white/50">Inquire</p>
                 <p className="mt-3 text-lg sm:text-xl">Open contact form</p>

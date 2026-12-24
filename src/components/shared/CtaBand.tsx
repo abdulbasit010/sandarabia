@@ -26,16 +26,10 @@ export function CtaBand({
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link
-                href="/contact"
-                className="inline-flex min-h-12 items-center rounded-full bg-cyan-300 px-6 py-3 text-sm font-semibold text-[#041018] transition hover:bg-white"
-              >
+              <Link href="/contact" className="btn-primary">
                 Start a Conversation
               </Link>
-              <a
-                href={`tel:${company.phone.replace(/\s/g, "")}`}
-                className="inline-flex min-h-12 items-center rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:border-cyan-300 hover:text-cyan-300"
-              >
+              <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="btn-ghost">
                 {company.phoneDisplay}
               </a>
             </div>

@@ -100,7 +100,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               <Link
                 key={item.slug}
                 href={`/services/${item.slug}`}
-                className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-6 transition hover:border-cyan-300/40"
+                className="card-lift rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-6"
               >
                 <h3 className="text-lg font-medium">{item.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-white/60 text-pretty">

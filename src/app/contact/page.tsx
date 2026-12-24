@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/shared/SiteFooter";
 import { PageHero } from "@/components/shared/PageHero";
 import { ContactForm } from "@/components/shared/ContactForm";
 import { Reveal } from "@/components/shared/Reveal";
+import { CopyButton } from "@/components/shared/CopyButton";
 import { company, offices } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -30,25 +31,31 @@ export default function ContactPage() {
         <div className="container-wide grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <Reveal>
             <div className="space-y-4">
-              <a
-                href={`tel:${company.phone.replace(/\s/g, "")}`}
-                className="block rounded-[1.35rem] border border-cyan-300/30 bg-cyan-300/10 p-5 transition hover:bg-cyan-300 hover:text-[#041018] sm:p-6"
-              >
+              <div className="card-lift rounded-[1.35rem] border border-cyan-300/30 bg-cyan-300/10 p-5 sm:p-6">
                 <p className="text-[11px] uppercase tracking-[0.18em] opacity-70">Call</p>
-                <p className="mt-3 text-xl sm:text-2xl">{company.phoneDisplay}</p>
-              </a>
-              <a
-                href={`mailto:${company.email}`}
-                className="block rounded-[1.35rem] border border-white/15 bg-white/5 p-5 transition hover:border-cyan-300/40 sm:p-6"
-              >
+                <a
+                  href={`tel:${company.phone.replace(/\s/g, "")}`}
+                  className="mt-3 block text-xl transition hover:text-cyan-200 sm:text-2xl"
+                >
+                  {company.phoneDisplay}
+                </a>
+                <CopyButton value={company.phone} label="phone" />
+              </div>
+              <div className="card-lift rounded-[1.35rem] border border-white/15 bg-white/5 p-5 sm:p-6">
                 <p className="text-[11px] uppercase tracking-[0.18em] text-white/50">Email</p>
-                <p className="mt-3 break-all text-xl sm:text-2xl">{company.email}</p>
-              </a>
+                <a
+                  href={`mailto:${company.email}`}
+                  className="mt-3 block break-all text-xl transition hover:text-cyan-300 sm:text-2xl"
+                >
+                  {company.email}
+                </a>
+                <CopyButton value={company.email} label="email" />
+              </div>
               <a
                 href={company.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-[1.35rem] border border-[#25D366]/35 bg-[#25D366]/10 p-5 transition hover:border-[#25D366]/60 hover:bg-[#25D366]/15 sm:p-6"
+                className="card-lift block rounded-[1.35rem] border border-[#25D366]/35 bg-[#25D366]/10 p-5 sm:p-6"
               >
                 <p className="text-[11px] uppercase tracking-[0.18em] text-[#25D366]/90">WhatsApp</p>
                 <p className="mt-3 text-xl sm:text-2xl">{company.whatsapp}</p>

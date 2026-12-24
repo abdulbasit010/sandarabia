@@ -16,16 +16,10 @@ export default function NotFound() {
           and projects.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            href="/"
-            className="inline-flex min-h-12 items-center rounded-full bg-cyan-300 px-6 py-3 text-sm font-semibold text-[#041018] transition hover:bg-white"
-          >
+          <Link href="/" className="btn-primary">
             Back to home
           </Link>
-          <Link
-            href="/contact"
-            className="inline-flex min-h-12 items-center rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:border-cyan-300 hover:text-cyan-300"
-          >
+          <Link href="/contact" className="btn-ghost">
             Contact us
           </Link>
         </div>

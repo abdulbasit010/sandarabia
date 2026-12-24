@@ -37,12 +37,26 @@ export default function ServicesPage() {
               standards alignment.
             </p>
           </Reveal>
-          <div className="mt-8 space-y-4">
+          <div className="sticky top-[4.5rem] z-30 -mx-4 mt-8 overflow-x-auto bg-[#04080d]/90 px-4 py-3 backdrop-blur md:top-20">
+            <div className="flex min-w-max gap-2">
+              {services.map((service) => (
+                <a
+                  key={service.id}
+                  href={`#${service.slug}`}
+                  className="inline-flex min-h-10 items-center rounded-full border border-white/15 px-3.5 text-xs text-white/75 transition hover:border-cyan-300/40 hover:text-cyan-300"
+                >
+                  {service.title}
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className="mt-6 space-y-4">
             {services.map((service, index) => (
               <Reveal key={service.id} delay={Math.min(index * 0.03, 0.2)}>
                 <Link
+                  id={service.slug}
                   href={`/services/${service.slug}`}
-                  className="group grid overflow-hidden rounded-[1.5rem] border border-white/20 bg-white/[0.02] transition hover:border-cyan-300/40 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+                  className="group card-lift grid scroll-mt-36 overflow-hidden rounded-[1.5rem] border border-white/20 bg-white/[0.02] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
                 >
                   <div className="relative min-h-[180px] md:min-h-full">
                     <Image
@@ -99,7 +113,7 @@ export default function ServicesPage() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {productPortfolio.map((cat, i) => (
               <Reveal key={cat.category} delay={i * 0.03}>
-                <article className="h-full rounded-[1.35rem] border border-cyan-300/20 bg-cyan-300/[0.04] p-5 sm:p-6">
+                <article className="card-lift h-full rounded-[1.35rem] border border-cyan-300/20 bg-cyan-300/[0.04] p-5 sm:p-6">
                   <h3 className="text-sm font-medium uppercase tracking-[0.14em] text-cyan-300">
                     {cat.category}
                   </h3>

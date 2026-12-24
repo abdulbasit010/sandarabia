@@ -29,7 +29,7 @@ export function PageHero({
           alt={imageAlt}
           fill
           priority
-          className="object-cover opacity-40"
+          className="kenburns object-cover opacity-40"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,8,13,0.75)_0%,rgba(4,8,13,0.92)_55%,#04080d_100%)]" />

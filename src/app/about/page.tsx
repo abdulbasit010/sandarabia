@@ -6,6 +6,7 @@ import { PageHero } from "@/components/shared/PageHero";
 import { CtaBand } from "@/components/shared/CtaBand";
 import { Reveal } from "@/components/shared/Reveal";
 import { ApprovalsTable } from "@/components/shared/ApprovalsTable";
+import { ValueTabs } from "@/components/about/ValueTabs";
 import {
   approvals,
   brandManagement,
@@ -18,7 +19,6 @@ import {
   overview,
   sustainability,
   technology,
-  values,
 } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -85,17 +85,16 @@ export default function AboutPage() {
       </section>
 
       <section className="py-16 sm:py-20">
-        <div className="container-wide grid gap-4 md:grid-cols-3">
-          {[values.coreValues, values.mission, values.vision].map((item, i) => (
-            <Reveal key={item.title} delay={i * 0.05}>
-              <article className="h-full rounded-[1.5rem] border border-cyan-300/20 bg-cyan-300/[0.04] p-6 sm:p-7">
-                <h3 className="text-[11px] uppercase tracking-[0.2em] text-cyan-300">
-                  {item.title}
-                </h3>
-                <p className="mt-4 text-sm leading-relaxed text-white/70 text-pretty">{item.body}</p>
-              </article>
-            </Reveal>
-          ))}
+        <div className="container-wide">
+          <Reveal>
+            <p className="text-[11px] uppercase tracking-[0.28em] text-cyan-300">Principles</p>
+            <h2 className="mt-4 max-w-2xl text-[clamp(1.75rem,3.5vw,2.75rem)] font-medium leading-[1.05]">
+              Values, mission, and vision
+            </h2>
+          </Reveal>
+          <div className="mt-8">
+            <ValueTabs />
+          </div>
         </div>
       </section>
 
@@ -113,7 +112,7 @@ export default function AboutPage() {
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {esg.pillars.map((pillar, i) => (
               <Reveal key={pillar.title} delay={i * 0.05}>
-                <article className="rounded-[1.35rem] border border-cyan-300/20 bg-cyan-300/[0.04] p-6">
+                <article className="card-lift rounded-[1.35rem] border border-cyan-300/20 bg-cyan-300/[0.04] p-6">
                   <h3 className="text-lg font-medium text-cyan-200">{pillar.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-white/65 text-pretty">
                     {pillar.body}
@@ -136,7 +135,7 @@ export default function AboutPage() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {culture.map((item, i) => (
               <Reveal key={item.title} delay={i * 0.04}>
-                <article className="rounded-[1.35rem] border border-cyan-300/20 bg-cyan-300/[0.04] p-6">
+                <article className="card-lift rounded-[1.35rem] border border-cyan-300/20 bg-cyan-300/[0.04] p-6">
                   <h3 className="text-lg font-medium text-cyan-100">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-white/65 text-pretty">{item.body}</p>
                 </article>
@@ -279,7 +278,7 @@ export default function AboutPage() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {leadership.map((person, i) => (
               <Reveal key={person.name} delay={i * 0.04}>
-                <article className="rounded-[1.35rem] border border-cyan-300/20 bg-cyan-300/[0.04] p-6">
+                <article className="card-lift rounded-[1.35rem] border border-cyan-300/20 bg-cyan-300/[0.04] p-6">
                   <h3 className="text-lg font-medium">{person.name}</h3>
                   <p className="mt-2 text-[11px] uppercase tracking-[0.16em] text-cyan-300/80">
                     {person.role}

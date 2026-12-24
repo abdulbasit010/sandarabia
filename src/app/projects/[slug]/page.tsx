@@ -106,7 +106,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               <Link
                 key={item.slug}
                 href={`/projects/${item.slug}`}
-                className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-6 transition hover:border-cyan-300/40"
+                className="card-lift rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-6"
               >
                 <p className="text-[11px] uppercase tracking-[0.16em] text-cyan-300">{item.client}</p>
                 <h3 className="mt-3 text-lg font-medium leading-tight">{item.title}</h3>

@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/shared/SiteFooter";
 import { PageHero } from "@/components/shared/PageHero";
 import { CtaBand } from "@/components/shared/CtaBand";
 import { Reveal } from "@/components/shared/Reveal";
+import { ClientMarquee } from "@/components/shared/ClientMarquee";
 import { clients, flyerPartners, projects } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -70,15 +71,8 @@ export default function ClientsPage() {
               From company profile
             </h2>
           </Reveal>
-          <div className="mt-8 flex flex-wrap gap-2 sm:gap-3">
-            {clients.map((client) => (
-              <span
-                key={client}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-white/75"
-              >
-                {client}
-              </span>
-            ))}
+          <div className="mt-8">
+            <ClientMarquee items={clients} />
           </div>
 
           <div className="mt-10 overflow-hidden rounded-[1.25rem] border border-white/10 bg-white p-3 sm:p-5">
@@ -123,7 +117,7 @@ export default function ClientsPage() {
             {partnerFiles.map((file) => (
               <div
                 key={file}
-                className="flex aspect-[3/2] items-center justify-center rounded-2xl border border-white/10 bg-white p-3"
+                className="card-lift flex aspect-[3/2] items-center justify-center rounded-2xl border border-white/10 bg-white p-3"
               >
                 <Image
                   src={`/images/partners/${file}`}
@@ -150,7 +144,7 @@ export default function ClientsPage() {
               const count = projects.filter((p) => p.client === owner).length;
               return (
                 <Reveal key={owner} delay={Math.min(i * 0.03, 0.2)}>
-                  <article className="rounded-[1.25rem] border border-white/10 bg-white/[0.03] px-5 py-4">
+                  <article className="card-lift rounded-[1.25rem] border border-white/10 bg-white/[0.03] px-5 py-4">
                     <h3 className="font-medium">{owner}</h3>
                     <p className="mt-1 text-xs uppercase tracking-[0.14em] text-white/40">
                       {count} documented project{count === 1 ? "" : "s"}

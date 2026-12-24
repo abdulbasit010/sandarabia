@@ -214,7 +214,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-cyan-300 px-7 py-3 text-sm font-semibold text-[#041018] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn-primary px-7 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "submitting" ? "Sending…" : "Send Message"}
         </button>
