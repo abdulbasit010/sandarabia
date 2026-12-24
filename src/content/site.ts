@@ -264,7 +264,7 @@ export const services: Service[] = [
       "Structured Cabling (Vertical + Horizontal)",
       "Fluke Testing & Cable Certifications",
     ],
-    image: "/images/hero-futuristic-clean.jpg",
+    image: "/images/network-infrastructure.jpg",
   },
   {
     id: "communications",
@@ -298,7 +298,7 @@ export const services: Service[] = [
       "Outdoor LED Screens",
       "Open Theater Audio Video Solutions",
     ],
-    image: "/images/hero-editorial-clean.jpg",
+    image: "/images/av-digital-conference.jpg",
   },
   {
     id: "security",
@@ -348,7 +348,7 @@ export const services: Service[] = [
       "Customized IPTV Solutions for Hospitality & Healthcare",
       "Support Services (SLA/AMC)",
     ],
-    image: "/images/contact-bg.jpg",
+    image: "/images/specialized-services.jpg",
   },
   {
     id: "consultancy",
@@ -366,7 +366,7 @@ export const services: Service[] = [
       "Project Alignment with Standards & Compliance",
       "Project Studies and Third-Party Consultancy Reports",
     ],
-    image: "/images/tech-overview.jpg",
+    image: "/images/consultancy-services.jpg",
   },
 ];
 

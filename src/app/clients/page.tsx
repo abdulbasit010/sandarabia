@@ -25,7 +25,7 @@ const partnerFiles = [
   "image7.png",
   "image8.png",
   "image9.jpeg",
-  "image10.jpeg",
+  "image10.png",
   "image11.jpeg",
   "image12.png",
   "image13.png",
