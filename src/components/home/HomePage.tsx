@@ -318,17 +318,6 @@ export function HomePage() {
       </section>
 
       <section className="relative py-16 sm:py-24 md:py-32">
-        <div className="absolute inset-0">
-          <Image
-            src={images.desert}
-            alt=""
-            fill
-            className="object-cover opacity-30"
-            sizes="100vw"
-            aria-hidden
-          />
-          <div className="absolute inset-0 bg-[#04080d]/88" />
-        </div>
         <div className="container-wide relative">
           <Reveal>
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
