@@ -243,13 +243,7 @@ export default function AboutPage() {
             <h2 className="mt-4 max-w-2xl text-[clamp(1.75rem,3.5vw,2.75rem)] font-medium leading-[1.05]">
               Verified credentials
             </h2>
-            <p className="mt-3 text-sm text-white/50">
-              {company.registeredProvider}
-              <span className="mx-2 opacity-40">·</span>
-              <span lang="ar" className="font-arabic">
-                {company.registeredProviderAr}
-              </span>
-            </p>
+            <p className="mt-3 text-sm text-white/50">{company.registeredProvider}</p>
           </Reveal>
           <div className="mt-8">
             <ApprovalsTable />
