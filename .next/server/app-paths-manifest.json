@@ -1,7 +1,7 @@
 {
-  "/projects/page": "app/projects/page.js",
-  "/about/page": "app/about/page.js",
   "/page": "app/page.js",
-  "/services/[slug]/page": "app/services/[slug]/page.js",
-  "/services/page": "app/services/page.js"
+  "/about/page": "app/about/page.js",
+  "/services/page": "app/services/page.js",
+  "/projects/page": "app/projects/page.js",
+  "/services/[slug]/page": "app/services/[slug]/page.js"
 }

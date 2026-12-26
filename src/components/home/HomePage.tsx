@@ -228,7 +228,7 @@ export function HomePage() {
               <p className="text-base leading-relaxed text-white/75 sm:text-lg text-pretty">
                 {overview.supporting}
               </p>
-              <p className="mt-5 text-sm leading-relaxed text-white/60 sm:text-base text-pretty">
+              <p className="mt-5 text-base leading-relaxed text-white/60 sm:text-lg text-pretty">
                 {values.mission.body}
               </p>
               <div className="mt-7 flex flex-wrap gap-2">
