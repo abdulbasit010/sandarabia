@@ -348,7 +348,7 @@ export const services: Service[] = [
       "Customized IPTV Solutions for Hospitality & Healthcare",
       "Support Services (SLA/AMC)",
     ],
-    image: "/images/specialized-services.jpg",
+    image: "/images/specialized-hotel-iptv.jpg",
   },
   {
     id: "consultancy",

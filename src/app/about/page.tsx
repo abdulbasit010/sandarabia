@@ -36,8 +36,10 @@ export default function AboutPage() {
         eyebrow="About Sand Arabia"
         title="A Saudi system integrator built for national-scale programs"
         description={overview.body}
-        image={images.engineers}
-        imageAlt="Sand Arabia technology and engineering environment"
+        image="/images/about-header-team.jpg"
+        imageAlt="Sand Arabia team reviewing a project on site"
+        imageClassName="kenburns object-cover object-[68%_center] opacity-70 md:object-[90%_center] md:opacity-80"
+        overlayClassName="bg-[linear-gradient(90deg,rgba(4,8,13,0.9)_0%,rgba(4,8,13,0.68)_40%,rgba(4,8,13,0.34)_70%,rgba(4,8,13,0.16)_100%),linear-gradient(180deg,rgba(4,8,13,0.46)_0%,rgba(4,8,13,0.28)_52%,#04080d_100%)]"
         crumbs={[{ label: "About" }]}
       />
 

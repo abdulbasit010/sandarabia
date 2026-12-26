@@ -23,8 +23,10 @@ export default function ServicesPage() {
         eyebrow="Capabilities"
         title={company.endToEndTagline}
         description="Design, supply, and implementation across network, communications, AV, security, data center, and specialized ICT programs—backed by consultancy and SLA support. Registered services provider with SAIS approval and ISO 9001:2015, ISO/IEC 20000:2018 & ISO 77200 Security Service Providers Management Systems Certified Business™."
-        image="/images/hero-futuristic-clean.jpg"
-        imageAlt="Network and technology infrastructure"
+        image="/images/services-header-control-room.jpg"
+        imageAlt="Security control room with a video wall and network rack"
+        imageClassName="kenburns object-cover object-[78%_center] opacity-75 md:object-[100%_center] md:opacity-80"
+        overlayClassName="bg-[linear-gradient(90deg,rgba(4,8,13,0.9)_0%,rgba(4,8,13,0.68)_40%,rgba(4,8,13,0.34)_70%,rgba(4,8,13,0.16)_100%),linear-gradient(180deg,rgba(4,8,13,0.46)_0%,rgba(4,8,13,0.28)_52%,#04080d_100%)]"
         crumbs={[{ label: "Services" }]}
       />
 
@@ -70,7 +72,9 @@ export default function ServicesPage() {
                             ? "object-[100%_55%] opacity-85 group-hover:opacity-95"
                             : service.id === "datacenter"
                               ? "object-[68%_center] opacity-85 group-hover:opacity-95"
-                              : "opacity-50 group-hover:opacity-60"
+                              : service.id === "specialized"
+                                ? "object-[82%_42%] opacity-85 group-hover:opacity-95"
+                                : "opacity-50 group-hover:opacity-60"
                       }`}
                       sizes="(max-width:768px) 100vw, 45vw"
                       aria-hidden
