@@ -22,8 +22,10 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Let’s discuss your next ICT program"
         description="Reach our Al Khobar team for design, supply, implementation, and support inquiries."
-        image="/images/contact-bg.jpg"
-        imageAlt="Contact Sand Arabia"
+        image="/images/contact-header-call.jpg"
+        imageAlt="Sand Arabia representative on a call from the office"
+        imageClassName="kenburns object-cover object-[82%_center] opacity-75 md:object-[92%_center] md:opacity-80"
+        overlayClassName="bg-[linear-gradient(90deg,rgba(4,8,13,0.9)_0%,rgba(4,8,13,0.68)_40%,rgba(4,8,13,0.34)_70%,rgba(4,8,13,0.16)_100%),linear-gradient(180deg,rgba(4,8,13,0.46)_0%,rgba(4,8,13,0.28)_52%,#04080d_100%)]"
         crumbs={[{ label: "Contact" }]}
       />
 
