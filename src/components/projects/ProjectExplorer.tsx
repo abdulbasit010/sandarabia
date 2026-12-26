@@ -43,12 +43,12 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
             className="w-full rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-cyan-300/50"
           />
         </label>
-        <label className="block">
+        <label className="relative block">
           <span className="sr-only">Filter by client</span>
           <select
             value={client}
             onChange={(e) => setClient(e.target.value)}
-            className="w-full rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-sm text-white outline-none focus:border-cyan-300/50 lg:min-w-[220px]"
+            className="w-full appearance-none rounded-full border border-white/15 bg-white/[0.04] py-3 pl-5 pr-12 text-sm text-white outline-none focus:border-cyan-300/50 lg:min-w-[220px]"
           >
             <option value="all">All clients</option>
             {clients.map((name) => (
@@ -57,6 +57,20 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
               </option>
             ))}
           </select>
+          <span
+            className="pointer-events-none absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-cyan-300/30 bg-cyan-300/10 text-cyan-200"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none">
+              <path
+                d="M4 6.25 8 10.25 12 6.25"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
         </label>
         <div className="flex flex-wrap gap-2">
           {(["all", "ongoing", "completed"] as Filter[]).map((value) => (

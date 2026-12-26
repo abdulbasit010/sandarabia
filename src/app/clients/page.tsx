@@ -16,7 +16,6 @@ export const metadata: Metadata = {
 };
 
 const partnerFiles = [
-  "image1.png",
   "image2.png",
   "image3.jpeg",
   "image4.png",
@@ -66,24 +65,7 @@ export default function ClientsPage() {
 
       <section className="pb-12 sm:pb-16">
         <div className="container-wide">
-          <Reveal>
-            <h2 className="text-[11px] uppercase tracking-[0.28em] text-cyan-300">
-              From company profile
-            </h2>
-          </Reveal>
-          <div className="mt-8">
-            <ClientMarquee items={clients} />
-          </div>
-
-          <div className="mt-10 overflow-hidden rounded-[1.25rem] border border-white/10 bg-white p-3 sm:p-5">
-            <Image
-              src="/images/key-clients-sheet.png"
-              alt="Sand Arabia key clients sheet from company profile"
-              width={1400}
-              height={900}
-              className="h-auto w-full object-contain"
-            />
-          </div>
+          <ClientMarquee items={clients} />
         </div>
       </section>
 
@@ -91,10 +73,7 @@ export default function ClientsPage() {
         <div className="container-wide">
           <Reveal>
             <h2 className="text-[11px] uppercase tracking-[0.28em] text-cyan-300">
-              From services flyer — Registered Services Provider |{" "}
-              <span lang="ar" className="font-arabic normal-case tracking-normal">
-                مسجل — كمقدم خدمات
-              </span>
+              Registered Services Provider
             </h2>
           </Reveal>
           <div className="mt-8 flex flex-wrap gap-2 sm:gap-3">
@@ -110,7 +89,7 @@ export default function ClientsPage() {
 
           <Reveal>
             <h3 className="mt-12 text-[clamp(1.35rem,2.5vw,1.85rem)] font-medium">
-              Client & partner marks
+              Key Clients
             </h3>
           </Reveal>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">

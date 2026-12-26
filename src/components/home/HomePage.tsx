@@ -128,13 +128,14 @@ export function HomePage() {
         >
           <Image
             src={images.hero}
-            alt="Immersive technology environment representing Sand Arabia ICT capabilities"
+            alt="Riyadh skyline viewed from a network operations room with cyan fiber trails"
             fill
             priority
-            className="object-cover object-center"
+            className="object-cover object-[76%_42%] sm:object-[62%_center] lg:object-center"
             sizes="100vw"
           />
         </motion.div>
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,8,13,0.78)_0%,rgba(4,8,13,0.48)_42%,rgba(4,8,13,0.12)_70%,rgba(4,8,13,0.28)_100%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_8%,rgba(4,8,13,0.35)_50%,rgba(4,8,13,0.88)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,8,13,0.45)_0%,transparent_35%,rgba(4,8,13,0.88)_100%)]" />
         <div className="absolute inset-0 hero-grid opacity-70" />
@@ -142,22 +143,6 @@ export function HomePage() {
 
         <div className="relative flex h-full flex-col justify-center px-4 pb-40 pt-24 sm:px-6 sm:pt-28 md:px-8 lg:pb-16">
           <div className="container-wide">
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="mb-4 max-w-3xl text-[11px] font-medium uppercase tracking-[0.22em] text-cyan-300 sm:mb-5 sm:tracking-[0.3em]"
-            >
-              <span lang="ar" className="font-arabic normal-case tracking-normal">
-                {company.nameAr}
-              </span>
-              <span className="mx-2 opacity-50">·</span>
-              <span>{company.tagline}</span>
-              <span className="mx-2 opacity-50">·</span>
-              <span lang="ar" className="font-arabic normal-case tracking-normal">
-                {company.taglineAr}
-              </span>
-            </motion.p>
             <motion.h1
               initial={reduce ? false : { opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
@@ -200,14 +185,6 @@ export function HomePage() {
             </motion.div>
           </div>
         </div>
-
-        <a
-          href="#metrics"
-          className="absolute bottom-20 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-white/50 sm:flex lg:bottom-8"
-        >
-          Scroll
-          <span className="h-8 w-px animate-pulse bg-cyan-300/70" aria-hidden="true" />
-        </a>
       </section>
 
       <section
@@ -283,18 +260,24 @@ export function HomePage() {
         <div className="container-wide">
           <div className="grid gap-4 md:grid-cols-3">
             {[values.coreValues, values.mission, values.vision].map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.06}>
-                <article className="card-lift relative flex min-h-[280px] flex-col overflow-hidden rounded-[1.5rem] border border-white/10 sm:min-h-[320px] sm:rounded-[1.75rem]">
+              <Reveal key={item.title} delay={i * 0.06} className="h-full">
+                <article className="card-lift relative flex h-full min-h-[280px] flex-col overflow-hidden rounded-[1.5rem] border border-white/10 sm:min-h-[320px] sm:rounded-[1.75rem]">
                   <Image
-                    src={i === 2 ? images.controlRoom : images.network}
+                    src={i === 0 ? images.coreValues : i === 1 ? images.mission : images.vision}
                     alt=""
                     fill
-                    className="object-cover opacity-45 transition duration-700 hover:scale-105"
+                    className={`object-cover opacity-90 transition duration-700 hover:scale-105 ${
+                      i === 0
+                        ? "object-[58%_8%]"
+                        : i === 1
+                          ? "object-[50%_0%]"
+                          : "object-[78%_10%]"
+                    }`}
                     sizes="(max-width:768px) 100vw, 33vw"
                     aria-hidden
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#04080d] via-[#04080d]/75 to-[#04080d]/25" />
-                  <div className="relative mt-auto flex flex-col justify-end p-5 sm:p-6">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#04080d] via-[#04080d]/60 to-[#04080d]/15" />
+                  <div className="relative flex flex-1 flex-col p-5 sm:p-6">
                     <h3 className="text-[11px] uppercase tracking-[0.2em] text-cyan-300">
                       {item.title}
                     </h3>

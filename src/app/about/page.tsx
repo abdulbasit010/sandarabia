@@ -46,8 +46,8 @@ export default function AboutPage() {
           <Reveal>
             <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] border border-white/10 sm:rounded-[2rem]">
               <Image
-                src={images.controlRoom}
-                alt="Data center and control infrastructure"
+                src="/images/about-network-commissioning.jpg"
+                alt="Network racks, patch panels, and commissioning tools"
                 fill
                 className="object-cover"
                 sizes="(max-width:1024px) 100vw, 50vw"
@@ -132,11 +132,11 @@ export default function AboutPage() {
               How we work together
             </h2>
           </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          <div className="mt-10 grid auto-rows-fr gap-4 sm:grid-cols-2">
             {culture.map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.04}>
-                <article className="card-lift rounded-[1.35rem] border border-cyan-300/20 bg-cyan-300/[0.04] p-6">
-                  <h3 className="text-lg font-medium text-cyan-100">{item.title}</h3>
+              <Reveal key={item.title} delay={i * 0.04} className="h-full">
+                <article className="card-lift flex h-full flex-col rounded-[1.35rem] border border-cyan-300/20 bg-cyan-300/[0.04] p-6">
+                  <h3 className="text-lg font-medium text-cyan-100 sm:min-h-[3.5rem] md:min-h-0">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-white/65 text-pretty">{item.body}</p>
                 </article>
               </Reveal>

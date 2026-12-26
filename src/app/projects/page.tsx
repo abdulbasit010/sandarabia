@@ -20,9 +20,11 @@ export default function ProjectsPage() {
       <PageHero
         eyebrow="Landmark Projects"
         title="Delivery across giga-projects and critical infrastructure"
-        description="Selected programs spanning design, supply, and implementation of ICT, ELV, AV, IPTV, CCTV, and PON works for national and enterprise clients. Filter by status, client, or keyword."
-        image="/images/desert-clean.jpg"
-        imageAlt="Saudi landscape representing national-scale programs"
+        description="Selected programs spanning design, supply, and implementation of ICT, ELV, AV, IPTV, CCTV, and PON works for national and enterprise clients."
+        image="/images/projects-line-trojena.jpg"
+        imageAlt="The Line and Trojena at dusk"
+        imageClassName="kenburns object-cover object-[74%_center] opacity-80"
+        overlayClassName="bg-[linear-gradient(90deg,rgba(4,8,13,0.82)_0%,rgba(4,8,13,0.55)_46%,rgba(4,8,13,0.28)_100%),linear-gradient(180deg,rgba(4,8,13,0.45)_0%,rgba(4,8,13,0.35)_50%,#04080d_100%)]"
         crumbs={[{ label: "Projects" }]}
       />
 

@@ -281,7 +281,7 @@ export const services: Service[] = [
       "IP Master Clock Solutions",
       "DIA Internet Services for Remote Locations",
     ],
-    image: "/images/about-clean.jpg",
+    image: "/images/communications-conference-phone.jpg",
   },
   {
     id: "av",
@@ -315,7 +315,7 @@ export const services: Service[] = [
       "CCTV (As per SAIS & MOI Guidelines)",
       "Customized Command & Control Centers",
     ],
-    image: "/images/security-camera.jpg",
+    image: "/images/security-gate-cctv.jpg",
   },
   {
     id: "datacenter",
@@ -332,7 +332,7 @@ export const services: Service[] = [
       "Data Centers Rehabilitation",
       "UPS Supply & Installations",
     ],
-    image: "/images/datacenter-clean.jpg",
+    image: "/images/datacenter-cold-aisle.jpg",
   },
   {
     id: "specialized",
@@ -893,7 +893,10 @@ export const footerLinks = {
 };
 
 export const images = {
-  hero: "/images/hero-futuristic-clean.jpg",
+  hero: "/images/hero-riyadh-skyline.jpg",
+  coreValues: "/images/values-riyadh-skyline.jpg",
+  mission: "/images/mission-fiber.jpg",
+  vision: "/images/vision-fiber-rack.jpg",
   dataCenter: "/images/datacenter-clean.jpg",
   network: "/images/hero-futuristic-clean.jpg",
   saudiSkyline: "/images/desert-clean.jpg",

@@ -10,6 +10,8 @@ type PageHeroProps = {
   description?: string;
   image?: string;
   imageAlt?: string;
+  imageClassName?: string;
+  overlayClassName?: string;
   crumbs?: Crumb[];
 };
 
@@ -19,6 +21,8 @@ export function PageHero({
   description,
   image = "/images/desert-clean.jpg",
   imageAlt = "",
+  imageClassName = "kenburns object-cover opacity-40",
+  overlayClassName = "bg-[linear-gradient(180deg,rgba(4,8,13,0.75)_0%,rgba(4,8,13,0.92)_55%,#04080d_100%)]",
   crumbs,
 }: PageHeroProps) {
   return (
@@ -29,10 +33,10 @@ export function PageHero({
           alt={imageAlt}
           fill
           priority
-          className="kenburns object-cover opacity-40"
+          className={imageClassName}
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,8,13,0.75)_0%,rgba(4,8,13,0.92)_55%,#04080d_100%)]" />
+        <div className={`absolute inset-0 ${overlayClassName}`} />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(0,200,220,0.12),transparent_40%)]" />
       </div>
 

@@ -63,7 +63,15 @@ export default function ServicesPage() {
                       src={service.image}
                       alt=""
                       fill
-                      className="object-cover opacity-50 transition duration-500 group-hover:scale-105 group-hover:opacity-60"
+                      className={`object-cover transition duration-500 group-hover:scale-105 ${
+                        service.id === "communications"
+                          ? "object-[28%_center] opacity-85 group-hover:opacity-95"
+                          : service.id === "security"
+                            ? "object-[100%_55%] opacity-85 group-hover:opacity-95"
+                            : service.id === "datacenter"
+                              ? "object-[68%_center] opacity-85 group-hover:opacity-95"
+                              : "opacity-50 group-hover:opacity-60"
+                      }`}
                       sizes="(max-width:768px) 100vw, 45vw"
                       aria-hidden
                     />
